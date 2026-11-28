@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ role|title }} Sign Up | Leave Manager{% endblock %}
+{% block content %}
+<section class="login-page">
+    <div class="login-card signup-card">
+        <div class="login-brand"><span class="brand-mark"><i class="fa-solid fa-user-plus"></i></span></div>
+        <h1>Create {{ role|title }} Account</h1>
+        <p>{% if role == 'employee' %}Start with 12 leave days{% else %}Register for the manager portal{% endif %}</p>
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <label class="form-label">{{ form.full_name.label.text }}</label>
+            {{ form.full_name(class="form-control", placeholder="Enter full name") }}
+            <label class="form-label mt-3">{{ form.username.label.text }}</label>
+            {{ form.username(class="form-control", placeholder="Choose a username", autocomplete="username") }}
+            <label class="form-label mt-3">{{ form.password.label.text }}</label>
+            <div class="password-field">
+                {{ form.password(class="form-control", placeholder="At least 8 characters", autocomplete="new-password") }}
+                <button type="button" class="password-toggle" aria-label="Show password" title="Show password">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+            <label class="form-label mt-3">{{ form.confirm_password.label.text }}</label>
+            <div class="password-field">
+                {{ form.confirm_password(class="form-control", placeholder="Repeat password", autocomplete="new-password") }}
+                <button type="button" class="password-toggle" aria-label="Show password" title="Show password">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+            <button class="btn btn-primary w-100 login-button" type="submit">
+                <i class="fa-solid fa-user-plus me-2"></i> Create account
+            </button>
+        </form>
+        {% for field, errors in form.errors.items() %}
+            {% for error in errors %}
+            <div class="text-danger small mt-2">{{ error }}</div>
+            {% endfor %}
+        {% endfor %}
+        <div class="login-footer">
+            <a href="{{ url_for('manager_login' if role == 'manager' else 'employee_login') }}">Already have an account? Sign in</a>
+            <a href="{{ url_for('login') }}"><i class="fa-solid fa-arrow-left me-1"></i> Choose another portal</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

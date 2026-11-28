@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Leave Manager{% endblock %}
+{% block page_title %}Employee Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-hero employee-hero">
+    <div class="dashboard-hero-copy">
+        <span class="dashboard-kicker"><i class="fa-solid fa-sun"></i> YOUR EMPLOYEE SPACE</span>
+        <h1>Welcome back,<br><span>{{ employee.full_name.split()[0] }}.</span></h1>
+        <p>Your plans and leave requests, together in one simple place. Take a moment for yourself - we will help keep the details organized.</p>
+        <div class="hero-balance-card">
+            <span class="hero-balance-icon"><i class="fa-solid fa-umbrella-beach"></i></span>
+            <span><small>Available leave balance</small><strong>{{ employee.leave_balance }} <em>days</em></strong></span>
+        </div>
+        <div class="dashboard-hero-actions">
+            <a href="{{ url_for('apply_leave') }}" class="btn hero-primary-button"><i class="fa-solid fa-plus me-2"></i>Apply for Leave</a>
+            <a href="{{ url_for('leave_history') }}" class="hero-text-link">View leave history <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+    <div class="dashboard-hero-art employee-hero-art" aria-hidden="true">
+        <div class="employee-art-orbit orbit-one"></div>
+        <div class="employee-art-orbit orbit-two"></div>
+        <div class="employee-calendar-card">
+            <div class="employee-calendar-heading"><span><i class="fa-regular fa-calendar"></i> Leave planner</span><i class="fa-solid fa-ellipsis"></i></div>
+            <div class="employee-calendar-month">Make time to recharge</div>
+            <div class="employee-calendar-week">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                <b>12</b><b>13</b><b class="calendar-highlight">14</b><b>15</b><b>16</b><b>17</b><b class="calendar-sunday">18</b>
+            </div>
+            <div class="employee-calendar-footer"><span></span> Your next break starts with a plan</div>
+        </div>
+        <div class="employee-art-note"><span class="employee-art-note-icon"><i class="fa-solid fa-heart"></i></span><span><strong>Time well spent</strong><small>Make room to recharge</small></span></div>
+        <span class="employee-art-sparkle"><i class="fa-solid fa-sparkles"></i></span>
+    </div>
+</section>
+<div class="row g-3 stats-grid">
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-umbrella-beach"></i></div><div><span>Available Balance</span><strong>{{ employee.leave_balance }}</strong><small>days remaining</small></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-hourglass-half"></i></div><div><span>Pending Requests</span><strong>{{ stats.pending or 0 }}</strong><small>awaiting review</small></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div><span>Approved Requests</span><strong>{{ stats.approved or 0 }}</strong><small>approved leaves</small></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-circle-xmark"></i></div><div><span>Rejected Requests</span><strong>{{ stats.rejected or 0 }}</strong><small>rejected leaves</small></div></div></div>
+</div>
+<section class="table-card">
+    <div class="section-heading"><div><h2>Leave History</h2><p>Your recent leave applications</p></div></div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Request ID</th><th>Start Date</th><th>End Date</th><th>Days</th><th>Reason</th><th>Applied Date</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for leave in leave_requests %}
+            <tr><td>#{{ "%03d"|format(leave.id) }}</td><td>{{ leave.start_date }}</td><td>{{ leave.end_date }}</td><td>{{ leave.total_days }}</td><td class="reason-cell">{{ leave.reason }}</td><td>{{ leave.applied_at[:10] }}</td><td><span class="badge-status {{ leave.status|lower }}">{{ leave.status }}</span></td></tr>
+            {% else %}
+            <tr><td colspan="7" class="empty-state"><i class="fa-regular fa-folder-open"></i><strong>No leave requests yet</strong><span>Submit your first application to get started.</span></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

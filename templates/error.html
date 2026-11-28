@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | Leave Manager{% endblock %}
+{% block content %}
+<section class="error-page"><div class="error-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><h1>{{ title }}</h1><p>{{ message }}</p><a class="btn btn-primary" href="{{ url_for('login') }}">Back to Login</a></section>
+{% endblock %}

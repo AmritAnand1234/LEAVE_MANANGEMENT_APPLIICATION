@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Login | Leave Manager{% endblock %}
+{% block content %}
+<section class="login-page home-login-page">
+    <div class="home-shell">
+        <section class="welcome-panel" aria-label="Leave Manager introduction">
+            <a class="welcome-brand" href="{{ url_for('login') }}">
+                <span class="welcome-brand-mark"><i class="fa-solid fa-calendar-check"></i></span>
+                <span>Leave Manager</span>
+            </a>
+            <div class="welcome-intro">
+                <span class="welcome-kicker"><i class="fa-solid fa-sparkles"></i> LEAVE PLANNING, SIMPLIFIED</span>
+                <h1>Time off,<br><span>made easier.</span></h1>
+                <p>A calmer, clearer way to plan time away and keep your team in sync.</p>
+            </div>
+
+            <div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Leave Manager features">
+                <div class="hero-slides">
+                    <article class="hero-slide is-active" aria-hidden="false">
+                        <div class="slide-copy">
+                            <span class="slide-label">PLAN WITH CLARITY</span>
+                            <h2>Your plans, all in one place.</h2>
+                            <p>Apply for time off and follow every request from submission to decision.</p>
+                        </div>
+                        <div class="slide-art" aria-hidden="true">
+                            <div class="calendar-visual">
+                                <div class="calendar-top"><span><i class="fa-regular fa-calendar"></i> My calendar</span><i class="fa-solid fa-ellipsis"></i></div>
+                                <div class="calendar-month">November <strong>2026</strong></div>
+                                <div class="calendar-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                                <div class="calendar-dates"><span>16</span><span>17</span><span class="date-highlight">18</span><span>19</span><span>20</span><span>21</span><span class="date-muted">22</span></div>
+                                <div class="calendar-note"><span></span> Leave request · Pending</div>
+                            </div>
+                            <span class="art-sparkle sparkle-one"><i class="fa-solid fa-star"></i></span>
+                            <span class="art-sparkle sparkle-two"><i class="fa-solid fa-star"></i></span>
+                        </div>
+                    </article>
+                    <article class="hero-slide" aria-hidden="true">
+                        <div class="slide-copy">
+                            <span class="slide-label">BALANCE AT A GLANCE</span>
+                            <h2>Know where you stand.</h2>
+                            <p>See your available leave days and request history whenever you need them.</p>
+                        </div>
+                        <div class="slide-art" aria-hidden="true">
+                            <div class="balance-visual">
+                                <span class="balance-caption">AVAILABLE LEAVE</span>
+                                <div class="balance-ring"><div><strong>12</strong><span>days left</span></div></div>
+                                <div class="balance-footer"><span class="balance-check"><i class="fa-solid fa-check"></i></span><span><strong>You're all set</strong><small>Plan your next break</small></span></div>
+                            </div>
+                            <span class="art-sparkle sparkle-one"><i class="fa-solid fa-sun"></i></span>
+                            <span class="art-sparkle sparkle-two"><i class="fa-solid fa-plus"></i></span>
+                        </div>
+                    </article>
+                    <article class="hero-slide" aria-hidden="true">
+                        <div class="slide-copy">
+                            <span class="slide-label">A TEAM THAT STAYS IN SYNC</span>
+                            <h2>Decisions without the guesswork.</h2>
+                            <p>Managers can review requests in one place, with clear dates and leave-day totals.</p>
+                        </div>
+                        <div class="slide-art" aria-hidden="true">
+                            <div class="approval-visual">
+                                <div class="approval-heading"><span class="approval-avatar"><i class="fa-solid fa-user"></i></span><span><strong>Leave request</strong><small>Submitted just now</small></span></div>
+                                <div class="approval-detail"><span>Requested dates</span><strong>Nov 18 – Nov 20</strong></div>
+                                <div class="approval-bottom"><span class="approval-status"><i class="fa-solid fa-circle"></i> Pending review</span><span>3 days</span></div>
+                            </div>
+                            <span class="art-sparkle sparkle-one"><i class="fa-solid fa-check"></i></span>
+                            <span class="art-sparkle sparkle-two"><i class="fa-solid fa-sparkles"></i></span>
+                        </div>
+                    </article>
+                </div>
+                <div class="carousel-controls">
+                    <div class="carousel-dots" aria-label="Choose a feature">
+                        <button class="carousel-dot is-active" type="button" aria-label="Show feature 1" aria-pressed="true"></button>
+                        <button class="carousel-dot" type="button" aria-label="Show feature 2" aria-pressed="false"></button>
+                        <button class="carousel-dot" type="button" aria-label="Show feature 3" aria-pressed="false"></button>
+                    </div>
+                    <div class="carousel-actions">
+                        <button class="carousel-control carousel-toggle" type="button" aria-label="Pause feature rotation" title="Pause rotation"><i class="fa-solid fa-pause"></i></button>
+                        <button class="carousel-control carousel-previous" type="button" aria-label="Previous feature"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button class="carousel-control carousel-next" type="button" aria-label="Next feature"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-footnote"><i class="fa-solid fa-shield-halved"></i> A simple space for better work-life balance</div>
+        </section>
+
+        <section class="login-card portal-card" aria-labelledby="portal-title">
+            <div class="login-brand"><span class="brand-mark"><i class="fa-solid fa-arrow-right-to-bracket"></i></span></div>
+            <span class="portal-overline">YOUR WORKSPACE AWAITS</span>
+            <h2 id="portal-title">Welcome back</h2>
+            <p>Select the portal you want to access</p>
+            <div class="portal-options">
+                <a class="portal-option" href="{{ url_for('employee_login') }}">
+                    <span class="portal-icon"><i class="fa-solid fa-user"></i></span>
+                    <span><strong>Employee</strong><small>Apply and track leave</small></span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a class="portal-option" href="{{ url_for('manager_login') }}">
+                    <span class="portal-icon manager"><i class="fa-solid fa-user-tie"></i></span>
+                    <span><strong>Manager</strong><small>Review leave requests</small></span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+            <div class="signup-divider"><span>New to Leave Manager?</span></div>
+            <div class="portal-signups">
+                <a class="signup-option" href="{{ url_for('signup') }}">
+                    <span class="signup-option-icon"><i class="fa-solid fa-user-plus"></i></span>
+                    <span>Employee signup</span>
+                    <i class="fa-solid fa-arrow-right signup-arrow"></i>
+                </a>
+                <a class="signup-option" href="{{ url_for('manager_signup') }}">
+                    <span class="signup-option-icon manager"><i class="fa-solid fa-user-tie"></i></span>
+                    <span>Manager signup</span>
+                    <i class="fa-solid fa-arrow-right signup-arrow"></i>
+                </a>
+            </div>
+        </section>
+    </div>
+</section>
+{% endblock %}

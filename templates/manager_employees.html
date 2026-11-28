@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Employee Directory | Leave Manager{% endblock %}
+{% block page_title %}Employee Directory{% endblock %}
+{% block content %}
+<div class="welcome-row">
+    <div>
+        <h1>Employee Directory</h1>
+        <p>Browse the fictional team roster and their current designations.</p>
+    </div>
+    <span class="sample-data-badge"><i class="fa-solid fa-flask me-1"></i> Sample data</span>
+</div>
+<section class="table-card">
+    <div class="section-heading">
+        <div>
+            <h2>Fictional Employee Roster</h2>
+            <p>{{ employees|length }} sample team members · These are examples, not real employee accounts.</p>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Designation</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td><span class="employee-id">{{ employee.id }}</span></td>
+                    <td>
+                        <div class="directory-person">
+                            <span class="directory-avatar">{{ employee.name[0] }}</span>
+                            <strong>{{ employee.name }}</strong>
+                        </div>
+                    </td>
+                    <td>{{ employee.designation }}</td>
+                    <td><span class="department-badge">{{ employee.department }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

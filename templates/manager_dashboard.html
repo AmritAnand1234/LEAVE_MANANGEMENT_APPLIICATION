@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Manager Dashboard | Leave Manager{% endblock %}
+{% block page_title %}Manager Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-hero manager-hero">
+    <div class="dashboard-hero-copy">
+        <span class="dashboard-kicker"><i class="fa-solid fa-chart-line"></i> TEAM OVERVIEW</span>
+        <h1>Good to see you,<br><span>{{ session.full_name.split()[0] }}.</span></h1>
+        <p>Keep your team moving smoothly. Review requests, check the employee directory, and stay on top of leave activity.</p>
+        <div class="manager-hero-summary">
+            <span class="manager-summary-icon"><i class="fa-solid fa-hourglass-half"></i></span>
+            <span><small>Requests waiting for review</small><strong>{{ stats.pending or 0 }} <em>pending</em></strong></span>
+        </div>
+        <div class="dashboard-hero-actions">
+            <a href="#pending-requests" class="btn hero-primary-button"><i class="fa-solid fa-list-check me-2"></i>Review Requests</a>
+            <a href="{{ url_for('manager_employees') }}" class="hero-text-link">Employee directory <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="{{ url_for('manager_history') }}" class="hero-text-link">Leave history <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+    <div class="dashboard-hero-art manager-hero-art" aria-hidden="true">
+        <div class="manager-art-glow"></div>
+        <div class="manager-team-orbit">
+            <span class="team-orbit-icon orbit-person-one"><i class="fa-solid fa-user"></i></span>
+            <span class="team-orbit-icon orbit-person-two"><i class="fa-solid fa-user"></i></span>
+            <span class="team-orbit-icon orbit-person-three"><i class="fa-solid fa-user"></i></span>
+            <div class="team-center"><i class="fa-solid fa-users"></i><strong>{{ stats.employees or 0 }}</strong><small>employees</small></div>
+        </div>
+        <div class="manager-queue-card">
+            <span class="queue-card-icon"><i class="fa-solid fa-inbox"></i></span>
+            <span><small>Review queue</small><strong>{{ stats.pending or 0 }} pending</strong></span>
+            <i class="fa-solid fa-arrow-up-right-from-square queue-arrow"></i>
+        </div>
+        <span class="manager-art-sparkle"><i class="fa-solid fa-star"></i></span>
+    </div>
+</section>
+<div class="row g-3 stats-grid">
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon navy"><i class="fa-solid fa-users"></i></div><div><span>Total Employees</span><strong>{{ stats.employees or 0 }}</strong><small>active employees</small></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-hourglass-half"></i></div><div><span>Pending Requests</span><strong>{{ stats.pending or 0 }}</strong><small>needs your review</small></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div><span>Approved Requests</span><strong>{{ stats.approved or 0 }}</strong><small>approved leaves</small></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-circle-xmark"></i></div><div><span>Rejected Requests</span><strong>{{ stats.rejected or 0 }}</strong><small>rejected leaves</small></div></div></div>
+</div>
+<section class="table-card" id="pending-requests">
+    <div class="section-heading"><div><h2>Pending Leave Requests</h2><p>Requests awaiting a decision</p></div></div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>ID</th><th>Employee</th><th>Username</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Applied</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for leave in pending_requests %}
+            <tr>
+                <td>#{{ "%03d"|format(leave.id) }}</td><td><strong>{{ leave.full_name }}</strong></td><td>{{ leave.username }}</td><td>{{ leave.start_date }}</td><td>{{ leave.end_date }}</td><td>{{ leave.total_days }}</td><td class="reason-cell">{{ leave.reason }}</td><td>{{ leave.applied_at[:10] }}</td>
+                <td class="action-cell">
+                    <form method="post" action="{{ url_for('review_leave_request', request_id=leave.id, action='approve') }}" class="d-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="button" class="btn btn-sm btn-success confirm-action" data-message="Approve this leave request?"><i class="fa-solid fa-check"></i> Approve</button></form>
+                    <form method="post" action="{{ url_for('review_leave_request', request_id=leave.id, action='reject') }}" class="d-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="button" class="btn btn-sm btn-danger confirm-action" data-message="Reject this leave request?"><i class="fa-solid fa-xmark"></i> Reject</button></form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9" class="empty-state"><i class="fa-solid fa-check-double"></i><strong>All caught up</strong><span>There are no pending leave requests.</span></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

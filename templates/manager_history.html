@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Leave History | Leave Manager{% endblock %}
+{% block page_title %}Leave History{% endblock %}
+{% block content %}
+<div class="history-page-heading">
+    <div>
+        <span class="dashboard-kicker"><i class="fa-solid fa-clock-rotate-left"></i> REQUEST ARCHIVE</span>
+        <h1>Reviewed Leave Requests</h1>
+        <p>Browse approved and rejected leave applications across your team.</p>
+    </div>
+    <a class="btn btn-outline-primary" href="{{ url_for('manager_dashboard') }}"><i class="fa-solid fa-arrow-left me-2"></i>Back to Dashboard</a>
+</div>
+
+<div class="row g-3 history-summary">
+    <div class="col-sm-4">
+        <div class="history-summary-card">
+            <span class="history-summary-icon all"><i class="fa-solid fa-folder-open"></i></span>
+            <span><small>Reviewed requests</small><strong>{{ counts.total or 0 }}</strong></span>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="history-summary-card">
+            <span class="history-summary-icon approved"><i class="fa-solid fa-circle-check"></i></span>
+            <span><small>Approved</small><strong>{{ counts.approved or 0 }}</strong></span>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="history-summary-card">
+            <span class="history-summary-icon rejected"><i class="fa-solid fa-circle-xmark"></i></span>
+            <span><small>Rejected</small><strong>{{ counts.rejected or 0 }}</strong></span>
+        </div>
+    </div>
+</div>
+
+<section class="table-card manager-history-card">
+    <div class="section-heading history-section-heading">
+        <div>
+            <h2>Request History</h2>
+            <p>Decisions and details for reviewed leave requests</p>
+        </div>
+        <nav class="history-filters" aria-label="Filter leave history">
+            <a class="{{ 'active' if selected_status == 'all' else '' }}" href="{{ url_for('manager_history', status='all') }}">All reviewed</a>
+            <a class="{{ 'active' if selected_status == 'approved' else '' }}" href="{{ url_for('manager_history', status='approved') }}">Approved</a>
+            <a class="{{ 'active' if selected_status == 'rejected' else '' }}" href="{{ url_for('manager_history', status='rejected') }}">Rejected</a>
+        </nav>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Request</th>
+                    <th>Employee</th>
+                    <th>Leave Dates</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Applied</th>
+                    <th>Reviewed</th>
+                    <th>Decision</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in reviewed_requests %}
+                <tr>
+                    <td><span class="employee-id">#{{ "%03d"|format(leave.id) }}</span></td>
+                    <td>
+                        <div class="history-employee">
+                            <span class="directory-avatar">{{ leave.employee_name[0] }}</span>
+                            <span><strong>{{ leave.employee_name }}</strong><small>{{ leave.employee_username }}</small></span>
+                        </div>
+                    </td>
+                    <td>{{ leave.start_date }}<small class="date-separator">to</small>{{ leave.end_date }}</td>
+                    <td>{{ leave.total_days }}</td>
+                    <td class="reason-cell">{{ leave.reason }}</td>
+                    <td>{{ leave.applied_at[:10] }}</td>
+                    <td>{{ leave.reviewed_at[:10] if leave.reviewed_at else "-" }}<small class="reviewer-name">{{ leave.reviewer_name or "Manager" }}</small></td>
+                    <td><span class="badge-status {{ leave.status|lower }}">{{ leave.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="empty-state">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <strong>No reviewed requests found</strong>
+                        <span>Approved and rejected requests will appear here.</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Apply for Leave | Leave Manager{% endblock %}
+{% block page_title %}Apply for Leave{% endblock %}
+{% block content %}
+<div class="welcome-row">
+    <div><h1>New Leave Request</h1><p>Select your dates and provide a reason.</p></div>
+    <div class="balance-pill"><i class="fa-solid fa-umbrella-beach"></i><span>Available balance</span><strong>{{ employee.leave_balance }} days</strong></div>
+</div>
+<section class="form-card">
+    <form method="post" novalidate id="leave-form">
+        {{ form.hidden_tag() }}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">{{ form.start_date.label.text }}</label>
+                {{ form.start_date(class="form-control", id="start-date", min=calculated_days and "") }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">{{ form.end_date.label.text }}</label>
+                {{ form.end_date(class="form-control", id="end-date") }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">{{ form.reason.label.text }}</label>
+                {{ form.reason(class="form-control", rows="5", placeholder="Describe the reason for your leave...") }}
+            </div>
+        </div>
+        <div class="calculation-box"><span><i class="fa-solid fa-calculator"></i> Calculated leave days</span><strong id="leave-count">{{ calculated_days }}</strong></div>
+        <div class="form-actions">
+            <a href="{{ url_for('employee_dashboard') }}" class="btn btn-light">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane me-2"></i>Submit Request</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
